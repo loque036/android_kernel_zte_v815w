@@ -56,18 +56,18 @@ CUSTOM_HAL_EEPROM=dummy_eeprom
 CUSTOM_HAL_FLASHLIGHT=constant_flashlight
 
 # User space image sensor driver. Define  project used all image sensors. The value is combination of CUSTOM_HAL_MAIN_IMGSENSOR, CUSTOM_HAL_MAIN_BACKUP_IMGSENSOR, CUSTOM_HAL_SUB_IMGSENSOR, and CUSTOM_HAL_SUB_BACKUP_IMGSENSOR
-CUSTOM_HAL_IMGSENSOR=ov5645_qt_mipi_yuv hi541_mipi_yuv gc0312_yuv hi708_yuv
+CUSTOM_HAL_IMGSENSOR=gc2145mipi_yuv gc0329_yuv gc2035mipi_yuv at2250_yuv ov2685mipi_yuv sp0a19_yuv
 
 # = CUSTOM_HAL_MAIN_LENS +CUSTOM_HAL_MAIN_BACKUP_LENS + CUSTOM_HAL_SUB_LENS + CUSTOM_HAL_SUB_BACKUP_LENS
 CUSTOM_HAL_LENS=sensordrive dummy_lens
 CUSTOM_HAL_MAIN2_IMGSENSOR=
-CUSTOM_HAL_MAIN_BACKUP_IMGSENSOR=hi541_mipi_yuv
+CUSTOM_HAL_MAIN_BACKUP_IMGSENSOR=gc2035mipi_yuv
 
 # lens driver config for main camera (2nd solution)
 CUSTOM_HAL_MAIN_BACKUP_LENS=
 
 # User space image sensor  driver: Main camera (rear camera) used sensor related tuning, setting and calibration information.Value is used main sensor name.
-CUSTOM_HAL_MAIN_IMGSENSOR=ov5645_qt_mipi_yuv
+CUSTOM_HAL_MAIN_IMGSENSOR=gc2145mipi_yuv
 
 # lens driver config for main camera
 CUSTOM_HAL_MAIN_LENS=sensordrive
@@ -77,13 +77,13 @@ CUSTOM_HAL_MSENSORLIB=mmc328x akm8975 ami304 yamaha530 mag3110 akmd8963 bmm050 m
 
 # sensor hal layer common part
 CUSTOM_HAL_SENSORS=sensor
-CUSTOM_HAL_SUB_BACKUP_IMGSENSOR=hi708_yuv
+CUSTOM_HAL_SUB_BACKUP_IMGSENSOR=sp0a19_yuv
 
 # lens driver config for video telephony camera (2nd solution)
 CUSTOM_HAL_SUB_BACKUP_LENS=
 
 # User space driver: Sub camera (front camera )used sensor related tuning, setting and calibration information. Value is used sub sensor name.
-CUSTOM_HAL_SUB_IMGSENSOR=gc0312_yuv
+CUSTOM_HAL_SUB_IMGSENSOR=gc0329_yuv
 
 # lens driver config for video telephony camera
 CUSTOM_HAL_SUB_LENS=dummy_lens
@@ -123,7 +123,7 @@ CUSTOM_KERNEL_GYROSCOPE=
 CUSTOM_KERNEL_HEADSET=accdet
 
 # Kernel space image sensor driver. Define  project used all image sensors .The value is combination of CUSTOM_KERNEL_MAIN_IMGSENSOR, CUSTOM_KERNEL_MAIN_BACKUP_IMGSENSOR, CUSTOM_KERNEL_SUB_IMGSENSOR, and CUSTOM_KERNEL_SUB_BACKUP_IMGSENSOR
-CUSTOM_KERNEL_IMGSENSOR=ov5645_qt_mipi_yuv hi541_mipi_yuv gc0312_yuv hi708_yuv
+CUSTOM_KERNEL_IMGSENSOR=gc2145mipi_yuv gc0329_yuv gc2035mipi_yuv at2250_yuv ov2685mipi_yuv sp0a19_yuv
 
 # key pad driver to report key event
 CUSTOM_KERNEL_KPD=kpd
@@ -140,13 +140,13 @@ CUSTOM_KERNEL_MAIN2_BACKUP_IMGSENSOR=
 CUSTOM_KERNEL_MAIN2_IMGSENSOR=
 
 # Kernel space image sensor  driver:Main camera (rear camera) used backup sensor driver.Value is used main backup sensor name.
-CUSTOM_KERNEL_MAIN_BACKUP_IMGSENSOR=hi541_mipi_yuv
+CUSTOM_KERNEL_MAIN_BACKUP_IMGSENSOR=gc2035mipi_yuv
 
 # lens driver config for main camera (2nd solution)
 CUSTOM_KERNEL_MAIN_BACKUP_LENS=
 
 # Kernel space image sensor driver:Main camera (rear camera) used sensor driver.Value is used main sensor name.
-CUSTOM_KERNEL_MAIN_IMGSENSOR=ov5645_qt_mipi_yuv
+CUSTOM_KERNEL_MAIN_IMGSENSOR=gc2145mipi_yuv
 
 # lens driver config for main camera
 CUSTOM_KERNEL_MAIN_LENS=sensordrive
@@ -157,13 +157,13 @@ CUSTOM_KERNEL_RTC=rtc
 # For audio kernel driver's speaker customization folder definition.
 CUSTOM_KERNEL_SOUND=amp_6323pmic_spk
 CUSTOM_KERNEL_SSW=ssw_single
-CUSTOM_KERNEL_SUB_BACKUP_IMGSENSOR=hi708_yuv
+CUSTOM_KERNEL_SUB_BACKUP_IMGSENSOR=sp0a19_yuv
 
 # lens driver config for video telephony camera (2nd solution)
 CUSTOM_KERNEL_SUB_BACKUP_LENS=
 
 # Kernel space image sensor driver:Sub camera (front camera) used sensor driver.Value is used sub sensor name.
-CUSTOM_KERNEL_SUB_IMGSENSOR=gc0312_yuv
+CUSTOM_KERNEL_SUB_IMGSENSOR=gc0329_yuv
 
 # lens driver config for video telephony camera
 CUSTOM_KERNEL_SUB_LENS=dummy_lens

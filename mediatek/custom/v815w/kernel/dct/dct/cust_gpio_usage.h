@@ -256,6 +256,11 @@
 
 
 
+
+/* v815w: camera analog LDO enable, from the stock kernel */
+#define GPIO_VCAMA_LDO_EN_PIN         GPIO58
+#define GPIO_VCAMA_LDO_EN_PIN_M_GPIO  GPIO_MODE_00
+
 #endif /* __CUST_GPIO_USAGE_H__ */
 
 

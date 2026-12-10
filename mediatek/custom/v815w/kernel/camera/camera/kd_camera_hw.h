@@ -1,6 +1,6 @@
 #ifndef _KD_CAMERA_HW_H_
 #define _KD_CAMERA_HW_H_
- 
+
 
 
 #include <mach/mt_gpio.h>
@@ -8,45 +8,41 @@
 
 
 //
-//Power 
+//Power
 #define CAMERA_POWER_VCAM_A  MT6323_POWER_LDO_VCAMA
 #define CAMERA_POWER_VCAM_D  MT6323_POWER_LDO_VCAMD     //VCAMD
 #define CAMERA_POWER_VCAM_A2 MT6323_POWER_LDO_VCAM_AF   //VCAMAF
 #define CAMERA_POWER_VCAM_D2 MT6323_POWER_LDO_VCAM_IO   //VCAMIO
 
-#ifndef GPIO_MAIN_CAMERA_12V_POWER_CTRL_PIN 
-#define GPIO_MAIN_CAMERA_12V_POWER_CTRL_PIN GPIO_UNSUPPORTED //GPIO_CAMERA_LDO_EN_PIN //
-#endif 
+#ifndef GPIO_MAIN_CAMERA_12V_POWER_CTRL_PIN
+#define GPIO_MAIN_CAMERA_12V_POWER_CTRL_PIN GPIO_CAMERA_LDO_EN_PIN //
+#endif
 
-void af_power(void);
-
-
-//FIXME, should defined in DCT tool 
+//FIXME, should defined in DCT tool
 //
-/*
-#ifndef GPIO_CAMERA_LDO_EN_PIN 
+#ifndef GPIO_CAMERA_LDO_EN_PIN
 #define GPIO_CAMERA_LDO_EN_PIN GPIO108
-#endif 
+#endif
 //
-#ifndef GPIO_CAMERA_CMRST_PIN 
+#ifndef GPIO_CAMERA_CMRST_PIN
 #define GPIO_CAMERA_CMRST_PIN GPIO87
-#endif 
+#endif
 //
 #ifndef GPIO_CAMERA_CMRST_PIN_M_GPIO
 #define GPIO_CAMERA_CMRST_PIN_M_GPIO GPIO_MODE_00
-#endif 
+#endif
 //
-#ifndef GPIO_CAMERA_CMPDN_PIN 
+#ifndef GPIO_CAMERA_CMPDN_PIN
 #define GPIO_CAMERA_CMPDN_PIN GPIO88
-#endif 
+#endif
 //
 #ifndef GPIO_CAMERA_LDO_EN_PIN_M_GPIO
 #define GPIO_CAMERA_LDO_EN_PIN_M_GPIO GPIO_MODE_00
-#endif 
+#endif
 //
 #ifndef GPIO_CAMERA_CMPDN_PIN_M_GPIO
-#define GPIO_CAMERA_CMPDN_PIN_M_GPIO  GPIO_MODE_00 
-#endif 
+#define GPIO_CAMERA_CMPDN_PIN_M_GPIO  GPIO_MODE_00
+#endif
 //
 #ifndef GPIO_CAMERA_CMRST1_PIN
 #define GPIO_CAMERA_CMRST1_PIN GPIO89
@@ -76,7 +72,16 @@ void af_power(void);
 
 #define A60373_WRITE_ID (0xC0)
 #define A60373_READ_ID (0xC1)
-*/
 
+
+
+
+/* v815w: no third camera socket (stock kernel uses an empty pin set) */
+#ifndef GPIO_CAMERA_2_CMRST_PIN
+#define GPIO_CAMERA_2_CMRST_PIN         GPIO_CAMERA_INVALID
+#define GPIO_CAMERA_2_CMRST_PIN_M_GPIO  GPIO_MODE_00
+#define GPIO_CAMERA_2_CMPDN_PIN         GPIO_CAMERA_INVALID
+#define GPIO_CAMERA_2_CMPDN_PIN_M_GPIO  GPIO_MODE_00
+#endif
 
 #endif 

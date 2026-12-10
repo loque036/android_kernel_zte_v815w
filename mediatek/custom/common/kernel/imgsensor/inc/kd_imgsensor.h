@@ -331,6 +331,48 @@ void KD_IMGSENSOR_PROFILE(char *tag);
 
 #define mDELAY(ms)     mdelay(ms) 
 #define uDELAY(us)       udelay(us) 
+
+/* ZTE Kis II Max (v815w) sensors, values from the stock kernel */
+#ifndef GC2035MIPI_SENSOR_ID
+#define GC2035MIPI_SENSOR_ID                0x2036
+#endif
+#ifndef AT2250_SENSOR_ID
+#define AT2250_SENSOR_ID                    0x2250
+#endif
+#ifndef GC2145MIPI_SENSOR_ID
+#define GC2145MIPI_SENSOR_ID                0x2145
+#endif
+#ifndef OV2685MIPI_SENSOR_ID
+#define OV2685MIPI_SENSOR_ID                0x2685
+#endif
+#ifndef S5K5EAYX_YUV_SENSOR_ID
+#define S5K5EAYX_YUV_SENSOR_ID              0x5EA1
+#endif
+#ifndef S5K5EAYX_YUV_GZ_SENSOR_ID
+#define S5K5EAYX_YUV_GZ_SENSOR_ID           0x5EA2
+#endif
+#ifndef SENSOR_DRVNAME_GC2035MIPI_YUV
+#define SENSOR_DRVNAME_GC2035MIPI_YUV       "gc2035mipiyuv"
+#endif
+#ifndef SENSOR_DRVNAME_AT2250_YUV
+#define SENSOR_DRVNAME_AT2250_YUV           "at2250yuv"
+#endif
+#ifndef SENSOR_DRVNAME_GC2145MIPI_YUV
+#define SENSOR_DRVNAME_GC2145MIPI_YUV       "gc2145mipi_yuv"
+#endif
+#ifndef SENSOR_DRVNAME_OV2685MIPI_YUV
+#define SENSOR_DRVNAME_OV2685MIPI_YUV       "ov2685mipi_yuv"
+#endif
+#ifndef SENSOR_DRVNAME_HI258_MIPI_YUV
+#define SENSOR_DRVNAME_HI258_MIPI_YUV       "hi258mipi_yuv"
+#endif
+#ifndef SENSOR_DRVNAME_S5K5EAYX_YUV
+#define SENSOR_DRVNAME_S5K5EAYX_YUV         "s5k5eayxyuv"
+#endif
+#ifndef SENSOR_DRVNAME_S5K5EAYX_YUV_GZ
+#define SENSOR_DRVNAME_S5K5EAYX_YUV_GZ      "s5k5eayxyuv_gz"
+#endif
+
 #endif //_KD_IMGSENSOR_H
 
 
