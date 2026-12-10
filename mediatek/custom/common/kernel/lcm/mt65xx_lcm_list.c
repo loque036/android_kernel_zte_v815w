@@ -167,10 +167,15 @@ extern LCM_DRIVER it6151_fhd_edp_dsi_video_auo_lcm_drv;
 extern LCM_DRIVER tf070mc_rgb_v18_mt6571_lcm_drv;
 extern LCM_DRIVER zs070ih5015b3h6_mt6571_lcm_drv;
 extern LCM_DRIVER ili9806e_dsi_cmd_6572_drv;
+extern LCM_DRIVER ili9806e_wvga_dsi_vdo_v815w_txd_lcm_drv;
 extern LCM_DRIVER otm8019a_dsi_vdo_lcsh72_lcm_drv;
 
 LCM_DRIVER* lcm_driver_list[] = 
 { 
+#if defined(ILI9806E_WVGA_DSI_VDO_V815W_TXD)
+	&ili9806e_wvga_dsi_vdo_v815w_txd_lcm_drv,
+#endif
+
 #if defined(ILI9806E_DSI_CMD_TXD)
 	&ili9806e_dsi_cmd_6572_drv,
 #endif
