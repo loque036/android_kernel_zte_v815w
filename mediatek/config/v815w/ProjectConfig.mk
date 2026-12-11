@@ -844,7 +844,7 @@ MTK_KERNEL_POWER_OFF_CHARGING=yes
 
 # java feature option used to switch on/off launcher unread shortcut feature, show unread number of Email, message, phone and Calendar.
 MTK_LAUNCHER_UNREAD_SUPPORT=yes
-MTK_LCA_RAM_OPTIMIZE=no
+MTK_LCA_RAM_OPTIMIZE=yes
 MTK_LCA_ROM_OPTIMIZE=no
 MTK_LCEEFT_SUPPORT=yes
 
