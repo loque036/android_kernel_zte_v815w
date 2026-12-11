@@ -1673,7 +1673,9 @@ assocProcessRxAssocReqFrame (
         default:
             for (i = 0; i < (sizeof(rxAssocReqIETable) / sizeof(VERIFY_IE_ENTRY_T)); i++) {
 
-                if ((IE_ID(pucIE)) == rxAssocReqIETable[i].ucElemID) {
+                /* v815w: the element 255 entry has no handler; Wi-Fi 6 clients send element 255,
+                 * and calling the NULL handler crashed the phone when they joined the hotspot */
+                if ((IE_ID(pucIE)) == rxAssocReqIETable[i].ucElemID && rxAssocReqIETable[i].pfnVarifyIE) {
                     rxAssocReqIETable[i].pfnVarifyIE(prAdapter, prSwRfb, (P_IE_HDR_T)pucIE, &u2StatusCode);
 
                     if (u2StatusCode != STATUS_CODE_SUCCESSFUL) {
