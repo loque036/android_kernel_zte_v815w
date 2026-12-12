@@ -38,3 +38,5 @@ CONFIG_KPD_PMIC_LPRST_TD=1
 
 # CONFIG_KERNEL_GZIP is not set
 CONFIG_KERNEL_XZ=y
+# Android 8.1: seccomp filters (zygote, mediacodec)
+CONFIG_SECCOMP=y
