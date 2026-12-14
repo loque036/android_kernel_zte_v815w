@@ -34,6 +34,11 @@
 #include <linux/sched.h>
 #include <linux/seq_file.h>
 #include <linux/uaccess.h>
+
+#ifndef SIZE_MAX
+/* 3.4 kernel.h has no SIZE_MAX (added in 3.5) */
+#define SIZE_MAX (~(size_t)0)
+#endif
 #include <linux/vmalloc.h>
 #include <linux/slab.h>
 #include <linux/security.h>
@@ -4297,5 +4302,6 @@ device_initcall(binder_init);
 
 #define CREATE_TRACE_POINTS
 #include "binder_trace.h"
+
 
 MODULE_LICENSE("GPL v2");
