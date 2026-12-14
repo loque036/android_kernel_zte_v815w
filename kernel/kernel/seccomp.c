@@ -272,6 +272,15 @@ static int is_ancestor(struct seccomp_filter *parent,
  * either not in the correct seccomp mode or it did not have an ancestral
  * seccomp filter.
  */
+#ifndef for_each_thread
+/*
+ * 3.4 has no for_each_thread() (added in 3.14): walk the thread group of p,
+ * starting with p itself. Callers hold sighand->siglock.
+ */
+#define for_each_thread(p, t) \
+	for (t = (p); t; t = (next_thread(t) == (p) ? NULL : next_thread(t)))
+#endif
+
 static inline pid_t seccomp_can_sync_threads(void)
 {
 	struct task_struct *thread, *caller;
