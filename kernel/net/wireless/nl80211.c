@@ -1493,6 +1493,7 @@ static int nl80211_send_iface(struct sk_buff *msg, u32 pid, u32 seq, int flags,
 	NLA_PUT_U32(msg, NL80211_ATTR_WIPHY, rdev->wiphy_idx);
 	NLA_PUT_STRING(msg, NL80211_ATTR_IFNAME, dev->name);
 	NLA_PUT_U32(msg, NL80211_ATTR_IFTYPE, dev->ieee80211_ptr->iftype);
+	NLA_PUT(msg, NL80211_ATTR_MAC, ETH_ALEN, dev->dev_addr);
 
 	NLA_PUT_U32(msg, NL80211_ATTR_GENERATION,
 		    rdev->devlist_generation ^
@@ -2373,8 +2374,10 @@ static bool nl80211_put_sta_rate(struct sk_buff *msg, struct rate_info *info,
 
 	/* cfg80211_calculate_bitrate will return 0 for mcs >= 32 */
 	bitrate = cfg80211_calculate_bitrate(info);
-	if (bitrate > 0)
+	if (bitrate > 0) {
 		NLA_PUT_U16(msg, NL80211_RATE_INFO_BITRATE, bitrate);
+		NLA_PUT_U32(msg, NL80211_RATE_INFO_BITRATE32, bitrate);
+	}
 
 	if (info->flags & RATE_INFO_FLAGS_MCS)
 		NLA_PUT_U8(msg, NL80211_RATE_INFO_MCS, info->mcs);
