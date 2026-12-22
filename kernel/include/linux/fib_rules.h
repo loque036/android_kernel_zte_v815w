@@ -15,6 +15,11 @@
 /* try to find source address in routing lookups */
 #define FIB_RULE_FIND_SADDR	0x00010000
 
+struct fib_rule_uid_range {
+	__u32		start;
+	__u32		end;
+};
+
 struct fib_rule_hdr {
 	__u8		family;
 	__u8		dst_len;
@@ -49,6 +54,9 @@ enum {
 	FRA_TABLE,	/* Extended table id */
 	FRA_FWMASK,	/* mask for netfilter mark */
 	FRA_OIFNAME,
+	FRA_PAD,
+	FRA_L3MDEV,	/* iif or oif is l3mdev goto its table (unused here) */
+	FRA_UID_RANGE,	/* UID range (accepted, not matched: no UID routing in 3.4) */
 	__FRA_MAX
 };
 
