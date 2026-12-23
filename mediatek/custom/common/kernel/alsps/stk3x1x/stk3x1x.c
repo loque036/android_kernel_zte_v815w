@@ -199,7 +199,7 @@ struct stk3x1x_priv {
     u8          _align;
     u16         als_level_num;
     u16         als_value_num;
-    u32         als_level[C_CUST_ALS_LEVEL-1];
+    u32         als_level[C_CUST_ALS_LEVEL];
     u32         als_value[C_CUST_ALS_LEVEL];
 	int			ps_cali;
 
@@ -2902,9 +2902,9 @@ static int stk3x1x_i2c_probe(struct i2c_client *client, const struct i2c_device_
 	obj->pending_intr = 0;
 	obj->als_level_num = sizeof(obj->hw->als_level)/sizeof(obj->hw->als_level[0]);
 	obj->als_value_num = sizeof(obj->hw->als_value)/sizeof(obj->hw->als_value[0]);   
-	BUG_ON(sizeof(obj->als_level) != sizeof(obj->hw->als_level));
+	BUILD_BUG_ON(sizeof(obj->als_level) != sizeof(obj->hw->als_level));
 	memcpy(obj->als_level, obj->hw->als_level, sizeof(obj->als_level));
-	BUG_ON(sizeof(obj->als_value) != sizeof(obj->hw->als_value));
+	BUILD_BUG_ON(sizeof(obj->als_value) != sizeof(obj->hw->als_value));
 	memcpy(obj->als_value, obj->hw->als_value, sizeof(obj->als_value));
 	atomic_set(&obj->i2c_retry, 3);
 	if(atomic_read(&obj->state_val) & STK_STATE_EN_ALS_MASK)
@@ -2987,6 +2987,8 @@ static int stk3x1x_i2c_probe(struct i2c_client *client, const struct i2c_device_
 	exit_init_failed:
 	//i2c_detach_client(client);
 //	exit_kfree:
+	mt_eint_mask(CUST_EINT_ALS_NUM);
+	cancel_delayed_work_sync(&obj->eint_work);
 	kfree(obj);
 	exit:
 	stk3x1x_i2c_client = NULL;           
