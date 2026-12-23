@@ -1,8 +1,10 @@
 #include <linux/delay.h>
+#include <linux/interrupt.h>
 #include <linux/kernel.h>
 #include <linux/string.h>
 #include <linux/semaphore.h>
 #include <mach/m4u.h>
+#include <mach/mt_irq.h>
 #include "disp_drv_log.h"
 
 #include "disp_drv_platform.h"
@@ -238,7 +240,13 @@ static DISP_STATUS dsi_config_ddp(UINT32 fbPA)
     
     disp_path_config(&config);
     
-    // Config FB_Layer port to be physical.
+    // The port becomes virtual at once, but the OVL address set above only takes effect at the first
+    // vsync after disp_path_release_mutex(). Until then OVL still reads the LK logo by its physical
+    // address and every read is a translation fault. The fault handler can keep this CPU busy so that
+    // the mutex is never released and the watchdog resets the phone, so hold it off until then.
+    disable_irq(MT_M4U0_IRQ_ID);
+
+    // Config FB_Layer port to be virtual.
     {
         M4U_PORT_STRUCT portStruct;
         
@@ -255,7 +263,9 @@ static DISP_STATUS dsi_config_ddp(UINT32 fbPA)
     {
         disp_path_release_mutex();
         //DSI_Start();
+        msleep(40);     // two frames
     }
+    enable_irq(MT_M4U0_IRQ_ID);
     printk("%s, config done\n", __func__);
 
     return DISP_STATUS_OK;
