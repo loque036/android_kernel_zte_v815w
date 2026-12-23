@@ -147,7 +147,9 @@ static int brightness_mapto64(int level)
 
 static int brightness_mapto64_bls(int level)
 {
-        if (level < 120)
+        if (level <= 0)
+                return 0;       /* off: screen locked or suspended */
+        else if (level < 120)
                 return 45;
         else if (level >= 1023)
                 return 275;
