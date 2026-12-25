@@ -500,7 +500,11 @@ static int __init mt65xx_leds_probe(struct platform_device *pdev)
 
 		if (ret)
 			goto err;
-		
+
+		/* The bootloader can leave an indicator on; later writes of 0 are skipped as unchanged */
+		if (cust_led_list[i].mode == MT65XX_LED_MODE_PMIC &&
+		    strcmp(cust_led_list[i].name, "lcd-backlight"))
+			schedule_work(&g_leds_data[i]->work);
 	}
 #ifdef CONTROL_BL_TEMPERATURE
 	
